@@ -1,0 +1,69 @@
+[
+    {
+        "document": "sample.docx",
+        "type": "text",
+        "content_type": "heading",
+        "location": {
+            "paragraph": 1
+        },
+        "content": "Introduction to Artificial Intelligence"
+    },
+    {
+        "document": "sample.docx",
+        "type": "text",
+        "content_type": "paragraph",
+        "location": {
+            "paragraph": 2
+        },
+        "content": "Artificial Intelligence enables machines to perform tasks that normally require human intelligence."
+    },
+    {
+        "document": "sample.docx",
+        "type": "text",
+        "content_type": "heading",
+        "location": {
+            "paragraph": 3
+        },
+        "content": "Machine Learning"
+    },
+    {
+        "document": "sample.docx",
+        "type": "text",
+        "content_type": "paragraph",
+        "location": {
+            "paragraph": 4
+        },
+        "content": "Machine Learning allows systems to learn patterns from data without being explicitly programmed."
+    },
+    {
+        "document": "sample.docx",
+        "type": "text",
+        "content_type": "heading",
+        "location": {
+            "paragraph": 5
+        },
+        "content": "AI Applications"
+    },
+    {
+        "document": "sample.docx",
+        "type": "table",
+        "content_type": "tabular_data",
+        "location": {
+            "table": 1
+        },
+        "content": [
+            [
+                "Application",
+                "Description"
+            ],
+            [
+                "Healthcare",
+                "Medical diagnosis assistance"
+            ],
+            [
+                "Education",
+                "Personalized learning"
+            ]
+        ]
+    }
+]

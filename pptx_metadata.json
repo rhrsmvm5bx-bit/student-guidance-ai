@@ -1,0 +1,81 @@
+[
+    {
+        "document": "sample.pptx",
+        "type": "text",
+        "content_type": "paragraph",
+        "location": {
+            "slide": 1
+        },
+        "content": "Introduction to Artificial Intelligence"
+    },
+    {
+        "document": "sample.pptx",
+        "type": "text",
+        "content_type": "paragraph",
+        "location": {
+            "slide": 1
+        },
+        "content": "AI enables machines to perform tasks that normally require human intelligence."
+    },
+    {
+        "document": "sample.pptx",
+        "type": "table",
+        "content_type": "tabular_data",
+        "location": {
+            "slide": 1
+        },
+        "content": [
+            [
+                "Header 1",
+                "Header 2",
+                "",
+                ""
+            ],
+            [
+                "Row 1, Col 1",
+                "",
+                "",
+                ""
+            ],
+            [
+                "",
+                "",
+                "",
+                ""
+            ]
+        ]
+    },
+    {
+        "document": "sample.pptx",
+        "type": "image",
+        "content_type": "picture",
+        "location": {
+            "slide": 1
+        },
+        "content": {
+            "path": "extracted_pptx_images/slide_1_img_1.png",
+            "name": "Picture 5",
+            "width": 2861659,
+            "height": 2151790,
+            "extension": "png"
+        }
+    },
+    {
+        "document": "sample.pptx",
+        "type": "text",
+        "content_type": "paragraph",
+        "location": {
+            "slide": 2
+        },
+        "content": "Machine Learning"
+    },
+    {
+        "document": "sample.pptx",
+        "type": "text",
+        "content_type": "paragraph",
+        "location": {
+            "slide": 2
+        },
+        "content": "Machine Learning allows systems to learn patterns from data."
+    }
+]
