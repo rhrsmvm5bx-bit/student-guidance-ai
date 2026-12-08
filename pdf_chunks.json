@@ -1,0 +1,191 @@
+[
+    {
+        "document": "lecture.pdf",
+        "file_type": "pdf",
+        "chunk_id": "pdf_page_1_chunk_1",
+        "page": 1,
+        "chunk": "www.db-book.com\nDatabase System Concepts, 7 th Ed .\n©Silberschatz, Korth and Sudarshan\nSee  www.db-book.com  for conditions on re-use \nChapter 10: Big Data"
+    },
+    {
+        "document": "lecture.pdf",
+        "file_type": "pdf",
+        "chunk_id": "pdf_page_2_chunk_1",
+        "page": 2,
+        "chunk": "©Silberschatz, Korth and Sudarshan\n10.2\nDatabase System Concepts - 7 th Edition\nMotivation\n▪\nVery large volumes of data being collected\n•\nDriven by growth of web, social media, and more recently internet-of-\nthings\n•\nWeb logs were an early source of data\n▪ Analytics on web logs has great value for advertisements, web \nsite structuring, what posts to show to a user, etc\n▪\nBig Data:  differentiated from data handled by earlier generation \ndatabases\n•\nVolume : much larger amounts of data stored\n•\nVelocity : much higher rates of insertions\n•\nVariety : many types of data, beyond relational data"
+    },
+    {
+        "document": "lecture.pdf",
+        "file_type": "pdf",
+        "chunk_id": "pdf_page_3_chunk_1",
+        "page": 3,
+        "chunk": "©Silberschatz, Korth and Sudarshan\n10.3\nDatabase System Concepts - 7 th Edition\nQuerying Big Data\n▪\nTransaction processing systems that need very high scalability\n•\nMany applications willing to sacrifice ACID properties and other \ndatabase features, if they can get very high scalability\n▪\nQuery processing systems that\n•\nNeed very high scalability, and \n•\nNeed to support non-relation data"
+    },
+    {
+        "document": "lecture.pdf",
+        "file_type": "pdf",
+        "chunk_id": "pdf_page_4_chunk_1",
+        "page": 4,
+        "chunk": "©Silberschatz, Korth and Sudarshan\n10.4\nDatabase System Concepts - 7 th Edition\nBig Data Storage Systems\n▪\nDistributed file systems\n▪\nSharding across multiple databases\n▪\nKey-value storage systems\n▪\nParallel and distributed databases"
+    },
+    {
+        "document": "lecture.pdf",
+        "file_type": "pdf",
+        "chunk_id": "pdf_page_5_chunk_1",
+        "page": 5,
+        "chunk": "©Silberschatz, Korth and Sudarshan\n10.5\nDatabase System Concepts - 7 th Edition\nDistributed File Systems\n▪ A distributed file system stores data across a large collection of machines, \nbut provides single file-system view\n▪ Highly scalable distributed file system for large data-intensive applications.\n•\nE.g., 10K nodes, 100 million files, 10 PB\n▪ Provides redundant storage of massive amounts of data on cheap and \nunreliable computers\n•\nFiles are replicated to handle hardware failure\n•\nDetect failures and recovers from them\n▪ Examples: \n•\nGoogle File System (GFS)\n•\nHadoop File System (HDFS)"
+    },
+    {
+        "document": "lecture.pdf",
+        "file_type": "pdf",
+        "chunk_id": "pdf_page_6_chunk_1",
+        "page": 6,
+        "chunk": "©Silberschatz, Korth and Sudarshan\n10.6\nDatabase System Concepts - 7 th Edition\nHadoop File System Architecture\n▪\nSingle Namespace for entire \ncluster\n▪\nFiles are broken up into \nblocks\n•\nTypically 64 MB block \nsize\n•\nEach block replicated on \nmultiple DataNodes\n▪\nClient\n•\nFinds location of blocks \nfrom NameNode\n•\nAccesses data directly \nfrom DataNode"
+    },
+    {
+        "document": "lecture.pdf",
+        "file_type": "pdf",
+        "chunk_id": "pdf_page_7_chunk_1",
+        "page": 7,
+        "chunk": "©Silberschatz, Korth and Sudarshan\n10.7\nDatabase System Concepts - 7 th  Edition\nHadoop Distributed File System (HDFS)\n▪\nNameNode\n•\nMaps a filename to list of Block IDs\n•\nMaps each Block ID to DataNodes containing a replica of the block\n▪\nDataNode : Maps a Block ID to a physical location on disk\n▪\nData Coherency\n•\nWrite-once-read-many access model\n•\nClient can only append to existing files\n▪\nDistributed file systems good for millions of large files\n•\nBut have very high overheads and poor performance with billions of \nsmaller tuples"
+    },
+    {
+        "document": "lecture.pdf",
+        "file_type": "pdf",
+        "chunk_id": "pdf_page_8_chunk_1",
+        "page": 8,
+        "chunk": "©Silberschatz, Korth and Sudarshan\n10.8\nDatabase System Concepts - 7 th  Edition\nSharding\n▪\nSharding : partition data across multiple databases\n▪\nPartitioning usually done on some  partitioning attributes  (also known as \npartitioning keys  or  shard keys  e.g. user ID\n•\nE.g., records with key values from 1 to 100,000 on database 1,\nrecords with key values from 100,001 to 200,000 on database 2, etc.\n▪\nApplication must track which records are on which database and send \nqueries/updates to that database\n▪\nPositives: scales well, easy to implement\n▪\nDrawbacks:\n•\nNot transparent: application has to deal with routing of queries, \nqueries that span multiple databases\n•\nWhen a database is overloaded, moving part of its load out is not easy\n•\nChance of failure more with more databases\n▪ need to keep replicas to ensure availability, which is more work for \napplication"
+    },
+    {
+        "document": "lecture.pdf",
+        "file_type": "pdf",
+        "chunk_id": "pdf_page_9_chunk_1",
+        "page": 9,
+        "chunk": "©Silberschatz, Korth and Sudarshan\n10.9\nDatabase System Concepts - 7 th  Edition\nParallel and Distributed Databases\n▪\nParallel databases run multiple machines  (cluser)\n•\nDeveloped in 1980s, well before Big Data\n▪\nParallel databases were designed for smaller scale (10s to 100s of \nmachines)\n•\nDid not provide easy scalability\n▪\nReplication  used to ensure data availability despite machine failure\n•\nBut typically restart query in event of failure\n▪ Restarts may be frequent at very large scale\n▪ Map-reduce systems (coming up next) can continue query \nexecution, working around failures"
+    },
+    {
+        "document": "lecture.pdf",
+        "file_type": "pdf",
+        "chunk_id": "pdf_page_10_chunk_1",
+        "page": 10,
+        "chunk": "©Silberschatz, Korth and Sudarshan\n10.10\nDatabase System Concepts - 7 th  Edition\nReplication and Consistency\n▪\nAvailability  (system can run even if parts have failed) is essential for \nparallel/distributed databases\n•\nVia replication, so even if a node has failed, another copy is available\n▪\nConsistency  is important for replicated data\n•\nAll live replicas have same value, and each read sees latest version\n•\nOften implemented using majority protocols\n▪ E.g., have 3 replicas, reads/writes must access 2 replicas\n• Details in chapter 23\n▪\nNetwork partitions  (network can break into two or more parts, each with \nactive systems that can’t talk to other parts)\n▪\nIn presence of partitions, cannot guarantee both availability and \nconsistency\n•\nBrewer’s CAP “Theorem”"
+    },
+    {
+        "document": "lecture.pdf",
+        "file_type": "pdf",
+        "chunk_id": "pdf_page_11_chunk_1",
+        "page": 11,
+        "chunk": "©Silberschatz, Korth and Sudarshan\n10.11\nDatabase System Concepts - 7 th  Edition\nThe MapReduce Paradigm\n▪ Platform for reliable, scalable parallel computing\n▪ Abstracts issues of distributed and parallel environment from programmer\n•\nProgrammer provides core logic (via map() and reduce() functions)\n•\nSystem takes care of parallelization of computation, coordination, etc.\n▪ Paradigm dates back many decades \n•\nBut very large scale implementations running on clusters with 10^3 to \n10^4 machines are more recent\n•\nGoogle Map Reduce, Hadoop, ..\n▪ Data storage/access typically done using distributed file systems or key-\nvalue stores"
+    },
+    {
+        "document": "lecture.pdf",
+        "file_type": "pdf",
+        "chunk_id": "pdf_page_12_chunk_1",
+        "page": 12,
+        "chunk": "©Silberschatz, Korth and Sudarshan\n10.12\nDatabase System Concepts - 7 th  Edition\nMapReduce: Word Count Example\n▪ Consider the problem of counting the number of occurrences of each word \nin a large collection of documents\n▪ How would you do it in parallel? \n▪ Solution:\n•\nDivide documents among workers\n•\nEach worker parses document to find all words, map function outputs \n(word, count) pairs\n•\nPartition (word, count) pairs across workers based on word\n•\nFor each word at a worker, reduce function locally add up counts\n▪ Given input:   “ One a penny, two a penny, hot cross buns. ”\n•\nRecords output by the map() function would be\n▪ ( “ One ” , 1), ( “ a ” , 1), ( “ penny ” , 1),( “ two ” , 1), ( “ a ” , 1), ( “ penny ” , 1), \n( “ hot ” , 1), ( “ cross ” , 1), ( “ buns ” , 1).\n•\nRecords output by reduce function would be \n▪ ( “ One ” , 1), ( “ a ” , 2), ( “ penny ” , 2), ( “ two ” , 1), ( “ hot ” , 1), ( “ cross ” , \n1), ( “ buns ” , 1)"
+    },
+    {
+        "document": "lecture.pdf",
+        "file_type": "pdf",
+        "chunk_id": "pdf_page_12_chunk_2",
+        "page": 12,
+        "chunk": "t ” , 1), ( “ cross ” , \n1), ( “ buns ” , 1)"
+    },
+    {
+        "document": "lecture.pdf",
+        "file_type": "pdf",
+        "chunk_id": "pdf_page_13_chunk_1",
+        "page": 13,
+        "chunk": "©Silberschatz, Korth and Sudarshan\n10.13\nDatabase System Concepts - 7 th  Edition\nPseudo\n-\ncode of Word Count\nmap (String record) : \nfor each word in record \n emit(word, 1); \n// First attribute of emit above is called  reduce key\n // In effect, group by is performed on reduce key to create a \n // list of values (all 1’s in above code).  This requires  shuffle step \n // across machines.\n // The reduce function is called on list of values in each group\nreduce( String key, List value_list ): \nString word = key\nint count = 0; \nfor each value in value_list: \n count = count + value\nOutput(word, count);"
+    },
+    {
+        "document": "lecture.pdf",
+        "file_type": "pdf",
+        "chunk_id": "pdf_page_14_chunk_1",
+        "page": 14,
+        "chunk": "©Silberschatz, Korth and Sudarshan\n10.14\nDatabase System Concepts - 7 th  Edition\nSchematic Flow of Keys and Values\n▪\nFlow of keys and values in a map reduce task\nmk 1       mv 1\nmk 2       mv 2\nmk n        mv n\nrk 1    rv 1\nrk 7    rv 2\nrk 3    rv 3\nrk 2    rv 8\nrk i    rv n\nrk 1    rv 7\nrk 2    rv i\nrk 1   rv 1 ,rv 7 ,...  \nrk 2   rv 8 ,rv i ,...  \nrk 3   rv 3 ,...      \nrk 7   rv 2 ,...      \nrk i   ... rv n ,...  \nmap inputs\n(key, value)\nmap outputs\nreduce inputs\n(key, value)"
+    },
+    {
+        "document": "lecture.pdf",
+        "file_type": "pdf",
+        "chunk_id": "pdf_page_15_chunk_1",
+        "page": 15,
+        "chunk": "©Silberschatz, Korth and Sudarshan\n10.15\nDatabase System Concepts - 7 th  Edition\nMap Reduce vs. Databases\n▪\nMap Reduce widely used for parallel processing\n•\nGoogle, Yahoo, and 100 ’ s of other companies\n•\nExample uses: compute PageRank, build keyword indices, do data \nanalysis of web click logs, ….\n•\nAllows procedural code in map and reduce functions\n•\nAllows data of any type\n▪\nMany real-world uses of MapReduce cannot be expressed in SQL\n▪\nBut many computations are much easier to express in SQL\n•\nMap Reduce is cumbersome for writing simple queries"
+    },
+    {
+        "document": "lecture.pdf",
+        "file_type": "pdf",
+        "chunk_id": "pdf_page_16_chunk_1",
+        "page": 16,
+        "chunk": "©Silberschatz, Korth and Sudarshan\n10.16\nDatabase System Concepts - 7 th  Edition\nAlgebraic Operations\n▪\nCurrent generation execution engines \n•\nnatively support algebraic operations such as joins, aggregation, etc. \nnatively.\n•\nAllow users to create their own algebraic operators\n•\nSupport trees of algebraic operators that can be executed on multiple \nnodes in parallel\n▪\nE.g. Apache Tez, Spark\n•\nTex provides low level API; Hive on Tez compiles SQL to Tez\n•\nSpark provides more user-friendly API"
+    },
+    {
+        "document": "lecture.pdf",
+        "file_type": "pdf",
+        "chunk_id": "pdf_page_17_chunk_1",
+        "page": 17,
+        "chunk": "©Silberschatz, Korth and Sudarshan\n10.17\nDatabase System Concepts - 7 th  Edition\nAlgebraic Operations in Spark\n▪\nResilient Distributed Dataset  ( RDD ) abstraction\n•\nCollection of records that can be stored across multiple machines\n▪\nRDDs can be created by applying algebraic operations on other RDDs\n▪\nRDDs can be lazily computed when needed\n▪\nSpark programs can be written in Java/Scala/R\n•\nOur examples are in Java\n▪\nSpark makes use of Java 8 Lambda expressions; the code\n  s -  >  Arrays.asList(s.split(\" \")).iterator() \ndefines unnamed function that takes argument s and executes the \nexpression Arrays.asList(s.split(\" \")).iterator()  on the argument\n▪\nLambda functions are particularly convenient as arguments to map, \nreduce and other functions "
+    },
+    {
+        "document": "lecture.pdf",
+        "file_type": "pdf",
+        "chunk_id": "pdf_page_18_chunk_1",
+        "page": 18,
+        "chunk": "©Silberschatz, Korth and Sudarshan\n10.18\nDatabase System Concepts - 7 th  Edition\nStreaming Data and Applications\n▪\nStreaming data  refers to data that arrives in a continuous fashion\n•\nContrast to  data-at-rest\n▪\nApplications include:\n•\nStock market: stream of trades\n•\ne-commerce site: purchases, searches\n•\nSensors: sensor readings\n▪ Internet of things\n•\nNetwork monitoring data\n•\nSocial media: tweets and posts can be viewed as a stream\n▪\nQueries on streams can be very useful\n•\nMonitoring, alerts, automated triggering of actions"
+    },
+    {
+        "document": "lecture.pdf",
+        "file_type": "pdf",
+        "chunk_id": "pdf_page_19_chunk_1",
+        "page": 19,
+        "chunk": "©Silberschatz, Korth and Sudarshan\n10.19\nDatabase System Concepts - 7 th  Edition\nQuerying Streaming Data\n▪\nWindowing : Break up stream into windows, and queries are run on \nwindows\n•\nStream query languages support window operations\n•\nWindows may be based on time or tuples\n•\nMust figure out when all tuples in a window have been seen\n▪ Easy if stream totally ordered by timestamp\n▪ Punctuations  specify that all future tuples have timestamp \ngreater that some value\n▪\nContinuous Queries : Queries written e.g. in SQL, output partial results \nbased on stream seen so far;  query results updated continuously\n•\nHave some applications, but can lead to flood of updates\nApproaches to querying streams:"
+    },
+    {
+        "document": "lecture.pdf",
+        "file_type": "pdf",
+        "chunk_id": "pdf_page_20_chunk_1",
+        "page": 20,
+        "chunk": "©Silberschatz, Korth and Sudarshan\n10.20\nDatabase System Concepts - 7 th  Edition\nQuerying Streaming Data (Cont.)\n▪\nAlgebraic operators on streams :\n•\nEach operator consumes tuples from a stream and outputs tuples\n•\nOperators can be written e.g., in an imperative language\n•\nOperator may maintain state\n▪\nPattern matching : \n•\nQueries specify patterns, system detects occurrences of patterns \nand triggers actions\n•\nComplex Event Processing  ( CEP ) systems\n•\nE.g., Microsoft StreamInsight, Flink CEP, Oracle Event Processing\nApproaches to querying streams (Cont.):"
+    },
+    {
+        "document": "lecture.pdf",
+        "file_type": "pdf",
+        "chunk_id": "pdf_page_21_chunk_1",
+        "page": 21,
+        "chunk": "©Silberschatz, Korth and Sudarshan\n10.21\nDatabase System Concepts - 7 th  Edition\nStream Processing Architectures\n▪\nMany stream processing systems are purely in-memory, and do not \npersist data\n▪\nLambda architecture : split stream into two, one output goes to stream \nprocessing system and the other to a database for storage\n•\nEasy to implement and widely used\n•\nBut often leads to duplication of querying effort, once on streaming \nsystem and once in database"
+    },
+    {
+        "document": "lecture.pdf",
+        "file_type": "pdf",
+        "chunk_id": "pdf_page_22_chunk_1",
+        "page": 22,
+        "chunk": "©Silberschatz, Korth and Sudarshan\n10.22\nDatabase System Concepts - 7 th  Edition\nStream Extensions to SQL\n▪\nSQL Window functions described in Section 5.5.2\n▪\nStreaming systems often support more window types\n•\nTumbling window\n▪ E.g., hourly windows, windows don’t overlab\n•\nHopping window\n▪ E.g., hourly window computed every 20 minutes\n•\nSliding window\n▪ Window of specified size (based on timestamp interval or \nnumber of tuples) around each incoming tuple\n•\nSession window\n▪ Groups tuples based on user sessions "
+    },
+    {
+        "document": "lecture.pdf",
+        "file_type": "pdf",
+        "chunk_id": "pdf_page_23_chunk_1",
+        "page": 23,
+        "chunk": "©Silberschatz, Korth and Sudarshan\n10.23\nDatabase System Concepts - 7 th  Edition\nPublish Subscribe Systems\n▪\nPublish-subscribe  ( pub-sub ) systems provide convenient abstraction \nfor processing streams\n•\nTuples in a stream are published to a topic\n•\nConsumers subscribe to topic\n▪\nParallel pub-sub systems allow tuples in a topic to be partitioned across \nmultiple machines\n▪\nApache Kafka  is a popular parallel pub-sub system widely used to \nmanage streaming data\n▪\nMore details in book"
+    },
+    {
+        "document": "lecture.pdf",
+        "file_type": "pdf",
+        "chunk_id": "pdf_page_24_chunk_1",
+        "page": 24,
+        "chunk": "©Silberschatz, Korth and Sudarshan\n10.24\nDatabase System Concepts - 7 th  Edition\nGraph Data Model\n▪\nGraphs are a very general data model\n▪\nER model of an enterprise can be viewed as a graph\n•\nEvery entity is a node\n•\nEvery binary relationship is an edge\n•\nTernary and higher degree relationships can be modelled as binary \nrelationships"
+    },
+    {
+        "document": "lecture.pdf",
+        "file_type": "pdf",
+        "chunk_id": "pdf_page_25_chunk_1",
+        "page": 25,
+        "chunk": "©Silberschatz, Korth and Sudarshan\n10.25\nDatabase System Concepts - 7 th  Edition\nGraph Data Model (Cont.)\n▪\nGraphs can be modelled as relations\n•\nnode ( ID, label, node_data )\n•\nedge ( fromID, toID, label, edge_data )\n▪\nAbove representation too simplistic\n▪\nGraph databases like Neo4J can provide a  graph view of relational \nschema\n•\nRelations can be identified as representing either nodes or edges\n▪\nQuery languages for graph databases make it \n•\neasy to express queries requiring edge traversal\n•\nallow efficient algorithms to be used for evaluation"
+    },
+    {
+        "document": "lecture.pdf",
+        "file_type": "pdf",
+        "chunk_id": "pdf_page_26_chunk_1",
+        "page": 26,
+        "chunk": "©Silberschatz, Korth and Sudarshan\n10.26\nDatabase System Concepts - 7 th  Edition\nEnd of Chapter 10"
+    }
+]
